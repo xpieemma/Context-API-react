@@ -8,9 +8,26 @@ import { TodoInput } from './components/TodoInput';
 import { TodoList } from './components/TodoList';
 import { FilterButtons } from './components/FilterButtons';
 import { ThemeToggleButton } from './components/ThemeToggleButton';
+import { useEffect, useState } from 'react';
 
 
 const TodoAppLayout = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const temps = setTimeout (() => {
+      setIsLoading(false);
+    }, 1000); 
+    return () => clearTimeout(temps);
+  }, []); 
+  
+    if (isLoading) {
+      return (
+        <div className="app-container loading">
+          <div className="loader">Loading todos...</div>
+        </div>
+      );
+    }
+  
   return (
     <div className="app-container">
       <header>
