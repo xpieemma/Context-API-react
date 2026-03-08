@@ -23,33 +23,33 @@ interface TodoContextType {
 const TodoContext = createContext<TodoContextType | undefined>(undefined);
 
 export type TodoAction =
-  | { type: "ADD"; paylod: string }
-  | { type: "TOGGLE"; paylod: string | number }
-  | { type: "DELETE"; paylod: number | string }
+  | { type: "ADD"; payload: string }
+  | { type: "TOGGLE"; payload: string | number }
+  | { type: "DELETE"; payload: number | string }
   | { type: "CLEAR_COMPLETED" }
-  | { type: "EDIT"; paylod: { id: string | number; text: string } };
+  | { type: "EDIT"; payload: { id: string | number; text: string } };
 
 function todoReducer(state: Todo[], action: TodoAction): Todo[] {
   switch (action.type) {
     case "ADD":
       return [
         ...state,
-        { id: Date.now(), text: action.paylod, completed: false },
+        { id: Date.now(), text: action.payload, completed: false },
       ];
     case "TOGGLE":
       return state.map((todo) =>
-        todo.id === action.paylod
+        todo.id === action.payload
           ? { ...todo, completed: !todo.completed }
           : todo,
       );
     case "EDIT":
       return state.map((todo) =>
-        todo.id === action.paylod.id
-          ? { ...todo, text: action.paylod.text }
+        todo.id === action.payload.id
+          ? { ...todo, text: action.payload.text }
           : todo,
       );
     case "DELETE":
-      return state.filter((todo) => todo.id !== action.paylod);
+      return state.filter((todo) => todo.id !== action.payload);
     case "CLEAR_COMPLETED":
       return state.filter((todo) => !todo.completed);
     default:
