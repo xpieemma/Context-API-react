@@ -16,6 +16,9 @@ export const ThemeProvider = ({children}: {children: ReactNode}) => {
         toggleTheme: () => setTheme (prev => prev === 'light' ? 'dark' : 'light')
     }), [theme]);
 
+    useEffect(() => {
+        document.body.className = theme;
+      }, [theme]);
     return <ThemeContext.Provider value ={val}>{children} </ThemeContext.Provider>
 };
 

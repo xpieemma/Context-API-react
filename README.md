@@ -5,7 +5,7 @@ A feature-rich Todo application built with React and TypeScript, demonstrating a
 
 ## 📋 Features
 
-### Core Todo Managemen
+### Core Todo Management
 
 - ✅ Add new todos with a simple input form
 - ✅ Toggle completion status of todos
@@ -111,21 +111,7 @@ useLocalStorageReducer: Reducer state with persistence
 
 Both todos and theme preferences are automatically saved to and restored from localStorage.
 
-🎨 Theme System
-The application supports light and dark themes with CSS variables:
 
-css
-.app.light {
-  --bg-primary: #ffffff;
-  --text-primary: #213547;
-  --border-color: #ddd;
-}
-
-.app.dark {
-  --bg-primary: #242424;
-  --text-primary: rgba(255, 255, 255, 0.87);
-  --border-color: #444;
-}
 ⚡ Performance Optimizations
 useMemo for context values to prevent unnecessary re-renders
 
