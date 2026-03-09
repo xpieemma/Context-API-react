@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTodo, type Todo } from "../contexts/TodoContext";
 
-// 1. Added 'export' so it can be imported elsewhere
+
 export const TodoItem = ({ todo }: { todo: Todo }) => {
   const { dispatch } = useTodo();
   const [isEditing, setIsEditing] = useState(false);
@@ -9,7 +9,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
 
   const handleSave = () => {
    
-    dispatch({ type: 'EDIT', paylod: { id: todo.id, text } });
+    dispatch({ type: 'EDIT', payload: { id: todo.id, text } });
     setIsEditing(false);
   };
 
@@ -19,7 +19,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
         type="checkbox" 
         checked={todo.completed} 
         
-        onChange={() => dispatch({ type: 'TOGGLE', paylod: todo.id })} 
+        onChange={() => dispatch({ type: 'TOGGLE', payload: todo.id })} 
       />
       
       {isEditing ? (
@@ -41,7 +41,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
       )}
       
       
-      <button onClick={() => dispatch({ type: 'DELETE', paylod: todo.id })}>X</button>
+      <button onClick={() => dispatch({ type: 'DELETE', payload: todo.id })}>X</button>
     </li>
   );
 };

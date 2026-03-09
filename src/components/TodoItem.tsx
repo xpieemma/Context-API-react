@@ -11,7 +11,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
   const handleSave = () => {
     if (newText.trim()) {
       //  Dispatch the EDIT action
-      dispatch({ type: "EDIT", paylod: { id: todo.id, text: newText } });
+      dispatch({ type: "EDIT", payload: { id: todo.id, text: newText } });
       setIsEditing(false);
     }
   };
@@ -33,7 +33,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
             type="checkbox"
             checked={todo.completed}
             // Dispatch the TOGGLE action
-            onChange={() => dispatch({ type: "TOGGLE", paylod: todo.id })}
+            onChange={() => dispatch({ type: "TOGGLE", payload: todo.id })}
           />
           {/*  Use the CSS class we set up instead of inline styles */}
           <span className={todo.completed ? "completed" : ""}>
@@ -42,7 +42,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
           <button onClick={() => setIsEditing(true)}>Edit</button>
           
           {/* Dispatch the DELETE action */}
-          <button onClick={() => dispatch({ type: "DELETE", paylod: todo.id })}>Delete</button> 
+          <button onClick={() => dispatch({ type: "DELETE", payload: todo.id })}>Delete</button> 
         </>
       )}
     </li>

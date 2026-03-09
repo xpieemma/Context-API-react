@@ -14,8 +14,20 @@ export const TodoList = () => {
     return true; // "all"
   });
 
+  if (filteredTodos.length === 0) {
+    return (
+      <div className="empty-state">
+        <p>
+          {todos.length === 0 
+            ? "No todos yet! Add one above." 
+            : `No ${filter} todos found.`}
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <ul>
+    <ul className="todo-list">
       {filteredTodos.map((todo) => (
         <TodoItem key={todo.id} todo={todo} />
       ))}

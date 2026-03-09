@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFilter, type FilterType } from '../contexts/FilterContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTodo, type Todo } from '../contexts/TodoContext';
+import { TodoInput } from './TodoInput';
 
 
 const TodoItem = ({ todo }: { todo: Todo }) => {
@@ -10,19 +11,19 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
   const [text, setText] = useState(todo.text);
 
   const handleSave = () => {
-    dispatch({ type: 'EDIT', paylod: { id: todo.id, text } });
+    dispatch({ type: 'EDIT', payload: { id: todo.id, text } });
     setIsEditing(false);
   };
 
   return (
     <li className="todo-item">
-      <input type="checkbox" checked={todo.completed} onChange={() => dispatch({ type: 'TOGGLE', paylod: todo.id })} />
+      <input type="checkbox" checked={todo.completed} onChange={() => dispatch({ type: 'TOGGLE', payload: todo.id })} />
       {isEditing ? (
         <input autoFocus value={text} onChange={e => setText(e.target.value)} onBlur={handleSave} onKeyDown={e => e.key === 'Enter' && handleSave()} />
       ) : (
         <span onDoubleClick={() => setIsEditing(true)} className={todo.completed ? 'completed' : ''}>{todo.text}</span>
       )}
-      <button onClick={() => dispatch({ type: 'DELETE', paylod: todo.id })}>×</button>
+      <button onClick={() => dispatch({ type: 'DELETE', payload: todo.id })}>×</button>
     </li>
   );
 };
@@ -46,10 +47,12 @@ export const TodoApp = () => {
       // eslint-disable-next-line @typescript-eslint/no-unused-expressions
       <form onSubmit={e => { e.preventDefault();
          // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-         input.trim() && dispatch({ type: 'ADD', paylod: input }); setInput(''); }}>
+         input.trim() && dispatch({ type: 'ADD', payload: input }); setInput(''); }}>
         <input value={input} onChange={e => setInput(e.target.value)} placeholder="What needs to be done?" />
         <button type="submit">Add</button>
       </form>
+
+      <TodoInput />
 
       <div className="filters">
         {filters.map(f => (
